@@ -14,9 +14,14 @@ def main():
         return 1
 
     user_input = sys.argv[1:]
+    verbose = False
+
+    if '--verbose' in user_input:
+        verbose = True
+        user_input.remove('--verbose')
+
 
     prompt = " ".join(user_input)
-
 
     messages = [types.Content(role= "user", parts=[types.Part(text=prompt)])]
 
@@ -29,11 +34,12 @@ def main():
     )
 
 
+    if verbose:
+        print(f"User prompt: {prompt}")
+        print("Prompt tokens:", response.usage_metadata.prompt_token_count)
+        print("Response tokens:", response.usage_metadata.candidates_token_count)
 
-    print("Prompt tokens:", response.usage_metadata.prompt_token_count)
-    print("Response tokens:", response.usage_metadata.candidates_token_count)
-    print("Response:")
-    print(response.text)
+    print("Response:", response.text)
 
 
 
