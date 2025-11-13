@@ -51,8 +51,6 @@ def main():
             system_instruction=system_prompt)
     )
 
-
-
     if verbose:
         print("Prompt tokens:", response.usage_metadata.prompt_token_count)
         print("Response tokens:", response.usage_metadata.candidates_token_count)
@@ -61,7 +59,12 @@ def main():
         return response.text
 
     for function_call_part in response.function_calls:
-       print(f"Calling function: {function_call_part.name}({function_call_part.args})")
+        function_result_content = call_function(function_call_part, verbose=verbose)
+
+        if verbose:
+            result_text = function_result_content.parts[0].function_response.response
+            print(f"Result of {function_call_part.name}:")
+            print(result_text)
 
 
 

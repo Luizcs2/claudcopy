@@ -46,9 +46,9 @@ def get_file_content(working_directory, file_path):
     except Exception as e:
         return f'Error: reading file "{file_path}": {e}'
 
-def write_file(working_dir, file_path, content):
-    abs_path  = os.path.abspath(working_dir)
-    target = os.path.abspath(os.path.join(working_dir,file_path))
+def write_file(working_directory, file_path, content):
+    abs_path  = os.path.abspath(working_directory)
+    target = os.path.abspath(os.path.join(working_directory,file_path))
 
 
     if not target.startswith(abs_path + os.sep):

@@ -37,7 +37,7 @@ def run_python_file(working_directory, file_path, args=[]):
     except Exception as e:
         return f"Error: executing Python file: {e}"
 
-schema_run_pyhton_file = types.FunctionDeclaration(
+schema_run_python_file = types.FunctionDeclaration(
     name= "run_python_file",
     description= "Runs a Python file with optional command-line arguments.",
     parameters= types.Schema(
