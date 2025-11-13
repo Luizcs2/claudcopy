@@ -1,5 +1,6 @@
 import os
 import subprocess
+from google.genai import types
 
 def run_python_file(working_directory, file_path, args=[]):
     if not file_path.endswith('.py'):
@@ -16,7 +17,7 @@ def run_python_file(working_directory, file_path, args=[]):
     try:
         result = subprocess.run(
             ["python3",target]+ args,
-            capture_output=True,
+
             text=True,
             timeout= 30
         )
@@ -35,3 +36,25 @@ def run_python_file(working_directory, file_path, args=[]):
 
     except Exception as e:
         return f"Error: executing Python file: {e}"
+
+schema_run_pyhton_file = types.FunctionDeclaration(
+    name= "run_python_file",
+    description= "Runs a Python file with optional command-line arguments.",
+    parameters= types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path":types.Schema(
+                type = types.Type.STRING,
+                description="this is the path to the file"
+            ),
+            "args":types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING
+                ),
+                description= "List of command-line arguments to pass to the Python file"
+            )
+        }
+    )
+
+)
